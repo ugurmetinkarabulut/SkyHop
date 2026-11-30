@@ -48,7 +48,7 @@ Space denetiminde, Microsoft'un `SuppressKeyPress` için belirttiği `KeyUp` bas
 
 Geçici konsol kontrolünde gerçek `Bird` ve `Pipe` sınıfları ile `Form1` olay metotlarının gövdeleri kullanıldı. 100 Space bırakıp basma dizisi, basılı tuş tekrarı, yeniden başlatma, yer çekimi, skor ve çarpışma kontrolleri geçti. 2.000 adımda 26 engel yenilemesinde aralıklar ve boşluk sınırları korundu. Form, Timer ve klavye olay verileri basit test nesneleriyle temsil edildi.
 
-Windows'ta açılış, klavye odağı, oynanış ve görsel testler bekliyor. Windows Forms macOS üzerinde çalıştırılamaz.
+30 Kasım 2026'da Windows 11 x64 ve .NET SDK 10.0.404 ile restore ve Debug derlemesi başarılı oldu. Windows üzerinde Space ile başlatma, kuşun zıplaması, engellerin ilerlemesi, çarpışma ve yeniden başlatma doğrulandı.
 
 ## Bilinen sınırlamalar
 
@@ -59,10 +59,13 @@ Windows'ta açılış, klavye odağı, oynanış ve görsel testler bekliyor. Wi
 
 ## Gerçek ekran görüntüleri
 
-Windows'ta uygulama çalıştırılınca aşağıdaki iki görüntü alınarak buraya eklenecek.
+### Oynanış
 
-1. **Başlangıç ekranı** — `screenshots/01-oyun-baslangic.png`
-2. **Oyun sırasında kuş, engeller ve skor** — `screenshots/02-oyun-devam.png`
+![SkyHop oynanırken kuş, engeller ve skor](docs/screenshots/gameplay.png)
+
+### Oyun sonu
+
+![Çarpışma sonrası Game Over ve Yeniden Başlat düğmesi](docs/screenshots/game-over.png)
 
 ## Öğrenci bilgileri
 
