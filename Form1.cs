@@ -157,13 +157,13 @@ public class Form1 : Form
         spacePressed = false;
     }
 
-    // Oyun döngüsü: hareket, çarpışma, skor ve engellerin yeniden yerleştirilmesi.
+    // Timer her çalıştığında sırayla hareket, çarpışma ve çizim yapılır.
     private void GameTimer_Tick(object? sender, EventArgs e)
     {
         bird.Update();
-        for (int i = 0; i < pipes.Count; i++)
+        foreach (Pipe pipe in pipes)
         {
-            pipes[i].Move();
+            pipe.Move();
         }
 
         if (CheckCollision())
@@ -172,33 +172,42 @@ public class Form1 : Form
             return;
         }
 
-        for (int i = 0; i < pipes.Count; i++)
+        UpdatePipesAndScore();
+        Invalidate();
+    }
+
+    private void UpdatePipesAndScore()
+    {
+        foreach (Pipe pipe in pipes)
         {
-            Pipe pipe = pipes[i];
-            if (!pipe.Scored && pipe.X + Pipe.Width < bird.X)
+            int rightEdge = pipe.X + Pipe.Width;
+            if (!pipe.Scored && rightEdge < bird.X)
             {
                 score++;
                 pipe.Scored = true;
             }
 
-            if (pipe.X + Pipe.Width < 0)
+            if (rightEdge < 0)
             {
-                int rightmostX = pipes[0].X;
-                for (int j = 0; j < pipes.Count; j++)
-                {
-                    if (pipes[j].X > rightmostX)
-                    {
-                        rightmostX = pipes[j].X;
-                    }
-                }
+                PlacePipeAtEnd(pipe);
+            }
+        }
+    }
 
-                // Boşluğun altında ve üstünde en az 90 piksel engel kalır.
-                int gapTop = random.Next(90, GroundY - Pipe.GapHeight - 90 + 1);
-                pipe.Reset(rightmostX + PipeSpacing, gapTop);
+    private void PlacePipeAtEnd(Pipe pipe)
+    {
+        int rightmostX = pipes[0].X;
+        foreach (Pipe obstacle in pipes)
+        {
+            if (obstacle.X > rightmostX)
+            {
+                rightmostX = obstacle.X;
             }
         }
 
-        Invalidate();
+        // Boşluğun altında ve üstünde en az 90 piksel engel kalır.
+        int gapTop = random.Next(90, GroundY - Pipe.GapHeight - 90 + 1);
+        pipe.Reset(rightmostX + PipeSpacing, gapTop);
     }
 
     // Dikdörtgenlerin kesişmesi, kuşun bir engele çarptığını gösterir.
